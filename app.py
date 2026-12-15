@@ -1,7 +1,8 @@
-from flask import Flask, render_template, request
+from flask import Flask, render_template, request, redirect
 
 app = Flask(__name__)
-complaints_list = []
+
+complaints = []
 
 @app.route('/')
 def home():
@@ -10,17 +11,17 @@ def home():
 @app.route('/complaint', methods=['GET', 'POST'])
 def complaint():
     if request.method == 'POST':
-        name = request.form['name']
-        category = request.form['category']
-        desc = request.form['description']
-        complaints_list.append({'name': name, 'category': category, 'desc': desc})
-        return f"Vanakkam {name}! Ungal {category} complaint vaangikittom."
+        name = request.form.get('name', '')
+        phone = request.form.get('phone', '')
+        category = request.form.get('category', '')
+        problem = request.form.get('problem', '')
+        complaints.append((name, phone, category, problem))
+        return redirect('/')
     return render_template('complaint.html')
 
 @app.route('/admin')
 def admin():
-    return render_template('admin.html', complaints=complaints_list)
-import os
+    return render_template('admin.html', complaints=complaints)
+
 if __name__ == '__main__':
-    port = int(os.environ.get("PORT", 5000))
-    app.run(host="0.0.0.0", port=port, debug=True)
+    app.run()
