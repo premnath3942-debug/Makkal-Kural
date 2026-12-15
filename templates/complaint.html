@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+body { font-family: Arial; background: #f0fdf4; text-align: center; padding-top: 40px; }
+.box { background: white; width: 420px; margin: auto; padding: 30px; border-radius: 15px; box-shadow: 0 0 15px #ccc; }
+input, select, textarea { width: 90%; padding: 10px; margin: 8px; border: 1px solid #ccc; border-radius: 8px; }
+button { background: #2563eb; color: white; padding: 12px 25px; border: none; border-radius: 8px; }
+</style>
+</head>
+<body>
+<div class="box">
+<h2>Complaint Podunga</h2>
+<form method="POST">
+<input name="name" placeholder="Unga Peru" required><br>
+<input name="phone" placeholder="Phone Number" required><br>
+<select name="category">
+<option>Road Problem</option>
+<option>Water Problem</option>
+<option>Street Light</option>
+<option>Garbage</option>
+<option>Others</option>
+</select><br>
+<textarea name="problem" placeholder="Problem enna? Detail ah sollunga" required></textarea><br>
+<button type="submit">Submit Complaint</button>
+</form>
+<br><a href="/">Home ku Ponga</a>
+</div>
+</body>
+</html>
