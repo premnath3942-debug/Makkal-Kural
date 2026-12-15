@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+body { font-family: Arial; background: #fef3c7; padding: 30px; }
+.box { background: white; max-width: 700px; margin: auto; padding: 25px; border-radius: 15px; box-shadow: 0 0 15px #ccc; }
+table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+th, td { border: 1px solid #ddd; padding: 8px; text-align: left; font-size: 14px; }
+th { background: #1e40af; color: white; }
+</style>
+</head>
+<body>
+<div class="box">
+<h2>Admin Panel - Complaints</h2>
+<a href="/">Home</a>
+<table>
+<tr><th>Name</th><th>Phone</th><th>Category</th><th>Problem</th></tr>
+{% for c in complaints %}
+<tr><td>{{ c[0] }}</td><td>{{ c[1] }}</td><td>{{ c[2] }}</td><td>{{ c[3] }}</td></tr>
+{% endfor %}
+</table>
+{% if not complaints %}
+<p>Innum complaint illa da!</p>
+{% endif %}
+</div>
+</body>
+</html>
